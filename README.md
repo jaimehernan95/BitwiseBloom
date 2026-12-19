@@ -7,6 +7,7 @@ Bitwise Bloom is a dependency-free garden for exploring binary values. Look thro
 - Each dial represents one bit, from **BIT 7** (128) through **BIT 0** (1). A `1` opens its flower; a `0` keeps it a closed bud.
 - The live binary pattern and decimal value update together. A fresh, unsigned visit starts at `10010011` (147); **Reset garden** restores `01101011` (107).
 - Use the climate dial to switch between clear day, overcast, light rain, rain, fog, night, night rain, and snow.
+- **Sound** starts off. Turn it on for quiet, locally generated ambience that changes with the climate; switching it off stops and releases the browser audio context. No sound plays before the keeper turns it on.
 
 ## Check the practice bed
 
