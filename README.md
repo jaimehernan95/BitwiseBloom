@@ -1,20 +1,32 @@
-# BitwiseBloom
+# Bitwise Bloom
 
-A dependency-free static website.
+Bitwise Bloom is a dependency-free garden for exploring binary values. Look through a cinematic garden window, flip eight bit dials, and watch the flowers respond.
+
+## Explore the garden
+
+- Each dial represents one bit, from **BIT 7** (128) through **BIT 0** (1). A `1` opens its flower; a `0` keeps it a closed bud.
+- The live binary pattern and decimal value update together. A fresh, unsigned visit starts at `10010011` (147); **Reset garden** restores `01101011` (107).
+- Use the climate dial to switch between clear day, overcast, light rain, rain, fog, night, night rain, and snow.
+
+## Check the practice bed
+
+BED-1 compares the live pattern with two written references: seed packet `01101011` and garden card `01100011`. Those references differ at BIT 3, so the bed stays **HELD** until both references agree and the live pattern matches them.
+
+Signing saves the bed record, signed time, and the stamp “Practice bed. This does not authorize watering.” in this browser's `localStorage`. The signed bed reopens read-only; **Reset garden** removes the saved record and starts a new check. Nothing is sent to a server, and the signature is not authorization to water.
 
 ## Preview locally
 
-From the repository root, run:
+From the repository root, start Python's built-in web server:
 
 ```sh
 python3 -m http.server 8000 --directory public
 ```
 
-Then open <http://localhost:8000>.
+Open <http://localhost:8000>. No package installation or build step is required.
 
 ## Deploy on Render
 
-Create a **Static Site** connected to this repository and use:
+Create a **Static Site** connected to this repository with:
 
 - **Build command:** leave blank
 - **Publish directory:** `public`
