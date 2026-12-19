@@ -150,7 +150,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 900px;
+      max-width: 1050px;
       gap: 12px;
       margin: 0 auto 14px;
       color: #eee7d8;
@@ -188,16 +188,18 @@
       padding: 13px 13px 0;
       border: 1px solid #6d4d36;
       border-radius: 22px 22px 5px 5px;
-      background: linear-gradient(135deg, #9e7755 0%, #735136 45%, #5f422f 100%);
+      background:
+        repeating-linear-gradient(3deg, transparent 0 15px, rgb(48 28 15 / 13%) 16px 17px, transparent 18px 34px),
+        linear-gradient(135deg, #a07a57 0%, #735136 45%, #5f422f 100%);
       box-shadow: inset 0 2px 3px rgb(255 255 255 / 28%), 0 9px 16px rgb(57 43 29 / 18%);
       perspective: 1100px;
-      max-width: 900px;
+      max-width: 1050px;
       margin: 0 auto;
     }
 
     .window-opening {
       position: relative;
-      height: clamp(540px, 54vw, 640px);
+      height: clamp(620px, 54vw, 720px);
       overflow: hidden;
       border: 7px solid #ded0b8;
       border-radius: 12px 12px 2px 2px;
@@ -287,10 +289,10 @@
       position: absolute;
       z-index: 4;
       right: 2%;
-      bottom: 250px;
+      bottom: 290px;
       left: 2%;
       display: grid;
-      height: 225px;
+      height: 245px;
       grid-template-columns: repeat(8, minmax(0, 1fr));
       align-items: end;
       gap: clamp(1px, 1.4vw, 14px);
@@ -309,8 +311,8 @@
 
     .flower {
       display: block;
-      width: min(100%, 76px);
-      height: clamp(110px, 18vw, 165px);
+      width: min(100%, 84px);
+      height: clamp(128px, 19vw, 180px);
       flex: 0 1 auto;
       overflow: visible;
       transform-origin: 50% 100%;
@@ -350,7 +352,9 @@
       margin: 0 -7px;
       border: 1px solid #735438;
       border-radius: 0 0 7px 7px;
-      background: linear-gradient(180deg, #bd986c 0%, #936b45 28%, #704f35 100%);
+      background:
+        repeating-linear-gradient(1deg, transparent 0 9px, rgb(58 34 18 / 20%) 10px 11px, transparent 12px 25px),
+        linear-gradient(180deg, #c19a6c 0%, #936b45 28%, #704f35 100%);
       box-shadow: 0 8px 10px rgb(49 35 23 / 18%), inset 0 2px 2px rgb(255 255 255 / 28%);
     }
 
@@ -378,6 +382,18 @@
     .sky[data-climate="night"] .garden-glow,
     .sky[data-climate="night-rain"] .garden-glow {
       opacity: 1;
+    }
+
+    .window-glass {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      background:
+        linear-gradient(112deg, transparent 0 22%, rgb(255 255 255 / 11%) 22.2% 22.35%, transparent 22.7%),
+        linear-gradient(112deg, transparent 0 77%, rgb(255 255 255 / 8%) 77.2% 77.35%, transparent 77.7%),
+        linear-gradient(90deg, rgb(255 255 255 / 6%), transparent 4% 96%, rgb(255 255 255 / 6%));
+      mix-blend-mode: screen;
+      pointer-events: none;
     }
 
     .sky[data-climate="light-rain"] .weather-layer {
@@ -468,7 +484,7 @@
     }
 
     .room-floor-edge {
-      width: min(900px, 100%);
+      width: min(1050px, 100%);
       height: 12px;
       margin: 0 auto 8px;
       border-top: 1px solid #403c36;
@@ -481,7 +497,7 @@
       z-index: 6;
       bottom: 22px;
       left: 50%;
-      width: min(820px, calc(100% - 24px));
+      width: min(980px, calc(100% - 24px));
       padding: 10px 15px 13px;
       transform: translateX(-50%);
       border: 1px solid #747a72;
@@ -573,7 +589,7 @@
 
     .bit-dials {
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(8, minmax(64px, 1fr));
       gap: clamp(1px, .7vw, 7px);
       margin-top: 7px;
       padding: 5px 6px 7px;
@@ -585,8 +601,8 @@
 
     .bit-dial {
       display: flex;
-      min-width: 0;
-      min-height: 78px;
+      min-width: 64px;
+      min-height: 92px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -603,7 +619,7 @@
     .dial-face {
       position: relative;
       display: grid;
-      width: clamp(38px, 4.4vw, 50px);
+      width: 64px;
       aspect-ratio: 1;
       place-items: center;
       border: 3px solid #848d87;
@@ -645,7 +661,8 @@
 
     .bit-dial:focus-visible,
     .reset-lever:focus-visible,
-    .climate-dial:focus-visible {
+    .climate-dial:focus-visible,
+    .sound-toggle:focus-visible {
       outline: 3px solid #d6a64b;
       outline-offset: 3px;
     }
@@ -668,7 +685,7 @@
 
     .controller-tools {
       display: grid;
-      grid-template-columns: minmax(140px, .85fr) minmax(120px, 1fr) auto;
+      grid-template-columns: minmax(155px, .85fr) minmax(150px, 1fr) auto auto;
       align-items: center;
       gap: 9px;
       margin-top: 8px;
@@ -732,6 +749,45 @@
       touch-action: manipulation;
       transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
     }
+
+    .sound-toggle {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid #697b68;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #485a4a, #303f34);
+      box-shadow: 0 3px 0 #202b23, 0 4px 7px rgb(0 0 0 / 28%);
+      color: #e7eddc;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 750;
+      touch-action: manipulation;
+      transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .sound-toggle::before {
+      width: 9px;
+      height: 9px;
+      border: 1px solid #7d8277;
+      border-radius: 50%;
+      background: #63665d;
+      content: "";
+    }
+
+    .sound-toggle[aria-pressed="true"]::before {
+      border-color: #b6d59a;
+      background: #a7cf8b;
+      box-shadow: 0 0 8px rgb(166 211 132 / 45%);
+    }
+
+    .sound-toggle:hover:not(:disabled) { filter: brightness(1.08); }
+    .sound-toggle:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #202b23; }
+    .sound-toggle:disabled { cursor: not-allowed; opacity: .58; }
+    .sound-toggle strong { color: #d6e5c4; font-size: 11px; }
 
     .reset-lever:hover { filter: brightness(1.05); }
     .reset-lever:active { transform: translateY(2px); box-shadow: 0 1px 0 #5c422c; }
@@ -999,6 +1055,20 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    @media (max-width: 640px) {
+      .window-opening { height: clamp(660px, 165vw, 740px); }
+      .garden { bottom: 380px; height: 230px; }
+      .bit-dials { grid-template-columns: repeat(4, minmax(44px, 1fr)); }
+      .bit-dial { min-width: 44px; min-height: 68px; }
+      .dial-face { width: 44px; }
+      .controller-caption { display: none; }
+      .controller-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .climate-control { grid-column: 1 / -1; grid-row: 1; }
+      .reset-lever { grid-column: 1; grid-row: 2; }
+      .sound-toggle { grid-column: 2; grid-row: 2; }
+      .climate-status { grid-column: 1 / -1; grid-row: 3; }
+    }
+
     @media (max-width: 600px) {
       .page {
         width: min(100% - 28px, 470px);
@@ -1009,9 +1079,8 @@
       .top-note { font-size: 10px; }
       .practice-notice { margin-bottom: 18px; }
       .window-heading { padding: 0 3px; }
-      .window-opening { height: clamp(500px, 162vw, 600px); }
       .garden { height: 214px; right: 0; left: 0; gap: 0; padding-right: 2px; padding-left: 2px; }
-      .flower { height: clamp(106px, 30vw, 132px); }
+      .flower { height: clamp(116px, 30vw, 138px); }
       .plant-id { width: 19px; height: 19px; flex-basis: 19px; font-size: 9px; }
       .radio-controller { padding: 8px 9px 11px; }
       .radio-topline { grid-template-columns: minmax(0, 1fr) 62px; gap: 6px; }
@@ -1022,14 +1091,15 @@
       .controller-caption { display: none; }
       .bit-dials { gap: 0; padding: 5px 2px 6px; }
       .bit-dial { min-height: 68px; gap: 3px; }
-      .dial-face { width: clamp(20px, 7.2vw, 43px); border-width: 2px; }
+      .dial-face { width: 44px; border-width: 2px; }
       .dial-value { font-size: 15px; }
       .bit-label { font-size: 8px; letter-spacing: 0; }
       .bit-power { font-size: 8px; }
-      .controller-tools { grid-template-columns: 1fr 1fr; }
-      .climate-control { grid-column: 1; grid-row: 1; }
-      .reset-lever { grid-column: 2; grid-row: 1; }
-      .climate-status { grid-column: 1 / -1; grid-row: 2; }
+      .controller-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .climate-control { grid-column: 1 / -1; grid-row: 1; }
+      .reset-lever { grid-column: 1; grid-row: 2; }
+      .sound-toggle { grid-column: 2; grid-row: 2; }
+      .climate-status { grid-column: 1 / -1; grid-row: 3; }
       .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .change-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .signature-row { align-items: stretch; flex-direction: column; }
@@ -1048,7 +1118,7 @@
       .live-readout strong { font-size: 11px; }
       .bit-dials { padding-right: 1px; padding-left: 1px; }
       .bit-dial { min-height: 62px; }
-      .dial-face { width: clamp(19px, 6.8vw, 27px); }
+      .dial-face { width: 44px; }
       .dial-value { font-size: 13px; }
       .bit-label,
       .bit-power { font-size: 7px; }
@@ -1194,6 +1264,7 @@
               </svg>
               <div class="garden-glow" aria-hidden="true"></div>
               <div class="weather-layer" aria-hidden="true"></div>
+              <div class="window-glass" aria-hidden="true"></div>
               <div class="garden" id="garden" role="group" aria-label="Eight flowers outside the window, numbered 1 through 8"></div>
             </div>
           </div>
@@ -1236,7 +1307,12 @@
               </label>
               <p class="climate-status" id="climate-status" aria-live="polite">Clear day — all eight flowers are in view.</p>
               <button class="reset-lever" id="reset" type="button">↺ &nbsp;Reset garden</button>
+              <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="false">
+                <span>Sound</span>
+                <strong id="sound-state">Off</strong>
+              </button>
             </div>
+            <p class="sr-only sound-status" id="sound-status" role="status" aria-live="polite"></p>
           </section>
         </div>
         <div class="room-floor-edge" aria-hidden="true"></div>
@@ -1321,6 +1397,17 @@
       const GARDEN_CARD_PATTERN = "01100011";
       const PRACTICE_STAMP = "Practice bed. This does not authorize watering.";
       const STORAGE_KEY = "bitwise-bloom.practice-bed.v1";
+      const SOUND_LAYERS = ["lowpass", "bandpass", "highpass"];
+      const SOUND_PROFILES = {
+        "clear-day": { frequencies: [360, 950, 4100], levels: [.022, .003, .0015] },
+        overcast: { frequencies: [460, 760, 2800], levels: [.032, .008, .003] },
+        "light-rain": { frequencies: [520, 1550, 4200], levels: [.018, .03, .008] },
+        rain: { frequencies: [430, 1900, 5200], levels: [.02, .055, .018] },
+        fog: { frequencies: [250, 560, 1700], levels: [.028, .009, .002] },
+        night: { frequencies: [300, 780, 3000], levels: [.01, .002, .004] },
+        "night-rain": { frequencies: [320, 1320, 3700], levels: [.016, .04, .012] },
+        snow: { frequencies: [240, 680, 2600], levels: [.03, .004, .007] }
+      };
       const BED_FIELDS = [
         "bedId",
         "livePattern",
@@ -1367,12 +1454,131 @@
       const storageError = document.querySelector("#storage-error");
       const resetButton = document.querySelector("#reset");
       const signButton = document.querySelector("#sign-bed");
+      const soundToggle = document.querySelector("#sound-toggle");
+      const soundState = document.querySelector("#sound-state");
+      const soundStatus = document.querySelector("#sound-status");
+      let audioContext = null;
+      let audioMasterGain = null;
+      let audioLayers = [];
+      let soundUnavailable = false;
+      let soundToggleBusy = false;
       let storageIssue = "";
       let storageBlocksSigning = false;
       let latestChange = null;
 
       function getBedStatus(livePattern, seedPattern, cardPattern) {
         return seedPattern === cardPattern && livePattern === seedPattern ? "clear" : "held";
+      }
+
+      function createNoiseBuffer(context, seed) {
+        const frameCount = Math.floor(context.sampleRate * 3);
+        const buffer = context.createBuffer(1, frameCount, context.sampleRate);
+        const samples = buffer.getChannelData(0);
+        let state = seed;
+
+        for (let index = 0; index < frameCount; index += 1) {
+          state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+          samples[index] = (state / 4294967296) * 2 - 1;
+        }
+
+        return buffer;
+      }
+
+      function createSoundLayer(context, masterGain, filterType, seed) {
+        const source = context.createBufferSource();
+        source.buffer = createNoiseBuffer(context, seed);
+        source.loop = true;
+
+        const filter = context.createBiquadFilter();
+        filter.type = filterType;
+        filter.Q.value = .55;
+
+        const gain = context.createGain();
+        gain.gain.value = 0;
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        source.start();
+
+        return { source, filter, gain };
+      }
+
+      function applyClimateSound() {
+        if (!audioContext || audioLayers.length === 0) return;
+
+        const profile = SOUND_PROFILES[climateSelect.value];
+        const now = audioContext.currentTime;
+        audioLayers.forEach((layer, index) => {
+          layer.filter.frequency.setTargetAtTime(profile.frequencies[index], now, .28);
+          layer.gain.gain.setTargetAtTime(profile.levels[index], now, .32);
+        });
+
+        const climateName = climateSelect.options[climateSelect.selectedIndex].text;
+        soundStatus.textContent = `Sound on. ${climateName} ambience.`;
+      }
+
+      async function startSound() {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (typeof AudioContextConstructor !== "function") {
+          soundUnavailable = true;
+          soundState.textContent = "Unavailable";
+          soundStatus.textContent = "Sound is unavailable because this browser does not support Web Audio.";
+          return false;
+        }
+
+        const context = new AudioContextConstructor();
+        audioContext = context;
+        audioMasterGain = context.createGain();
+        audioMasterGain.gain.value = 0;
+        audioMasterGain.connect(context.destination);
+
+        SOUND_LAYERS.forEach((filterType, index) => {
+          audioLayers.push(createSoundLayer(context, audioMasterGain, filterType, 7341 + index * 1901));
+        });
+
+        await context.resume();
+        audioMasterGain.gain.setTargetAtTime(.55, context.currentTime, .25);
+        applyClimateSound();
+        return true;
+      }
+
+      async function stopSound() {
+        const context = audioContext;
+        const layers = audioLayers;
+        const masterGain = audioMasterGain;
+        audioContext = null;
+        audioLayers = [];
+        audioMasterGain = null;
+
+        if (!context) return;
+
+        let stopError = null;
+        for (const layer of layers) {
+          if (context.state !== "closed") {
+            try {
+              layer.source.stop();
+            } catch (error) {
+              stopError ??= error;
+            }
+          }
+          layer.source.disconnect();
+          layer.filter.disconnect();
+          layer.gain.disconnect();
+        }
+        masterGain?.disconnect();
+
+        let closeError = null;
+        try {
+          if (context.state !== "closed") await context.close();
+        } catch (error) {
+          closeError = error;
+        }
+
+        if (stopError || closeError) {
+          const errors = [stopError, closeError].filter(Boolean).map(error => error.message || String(error));
+          throw new Error(`Could not fully release audio resources: ${errors.join("; ")}`);
+        }
       }
 
       function makeInitialBed(livePattern = INITIAL_LIVE_PATTERN, bitLastFlipped = 3) {
@@ -1700,6 +1906,44 @@
         sky.dataset.climate = climateSelect.value;
         const climateName = climateSelect.options[climateSelect.selectedIndex].text;
         climateStatus.textContent = `${climateName} — all eight flowers remain visible.`;
+        applyClimateSound();
+      });
+
+      soundToggle.addEventListener("click", async () => {
+        if (soundToggleBusy || soundUnavailable) return;
+
+        soundToggleBusy = true;
+        soundToggle.disabled = true;
+        try {
+          if (audioContext) {
+            await stopSound();
+            soundToggle.setAttribute("aria-pressed", "false");
+            soundState.textContent = "Off";
+            soundStatus.textContent = "Sound off. Audio nodes stopped and the audio context closed.";
+          } else {
+            const started = await startSound();
+            if (started) {
+              soundToggle.setAttribute("aria-pressed", "true");
+              soundState.textContent = "On";
+            }
+          }
+        } catch (error) {
+          let cleanupMessage = "";
+          if (audioContext) {
+            try {
+              await stopSound();
+            } catch (cleanupError) {
+              cleanupMessage = ` Cleanup also failed: ${cleanupError.message || String(cleanupError)}.`;
+            }
+          }
+
+          soundToggle.setAttribute("aria-pressed", "false");
+          soundState.textContent = soundUnavailable ? "Unavailable" : "Off";
+          soundStatus.textContent = `Sound could not start or stop: ${error.message || String(error)}.${cleanupMessage}`;
+        } finally {
+          soundToggleBusy = false;
+          soundToggle.disabled = soundUnavailable;
+        }
       });
 
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
