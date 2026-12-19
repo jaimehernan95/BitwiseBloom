@@ -138,7 +138,20 @@
     .garden-card {
       position: relative;
       overflow: hidden;
+      perspective: 1100px;
       padding: clamp(18px, 4vw, 34px);
+    }
+
+    .garden-scene {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      transition: transform 360ms cubic-bezier(.2,.7,.25,1);
+    }
+
+    .garden-card.is-tilting .garden-scene {
+      transition-duration: 80ms;
     }
 
     .garden-head {
@@ -148,6 +161,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transform: translateZ(22px);
     }
 
     .garden-label {
@@ -174,7 +188,7 @@
       border: 1px solid #e8e6d8;
       border-radius: 999px;
       background: #fffefa;
-      color: #778273;
+      color: var(--muted);
       font-size: 11px;
       font-weight: 650;
       letter-spacing: .04em;
@@ -194,6 +208,7 @@
       margin: 10px -8px -34px;
       padding: 12px 0 0;
       isolation: isolate;
+      transform-style: preserve-3d;
     }
 
     .sky::before {
@@ -207,6 +222,7 @@
       background: #f4d786;
       box-shadow: 0 0 0 12px rgb(244 215 134 / 16%), 0 0 0 25px rgb(244 215 134 / 9%);
       content: "";
+      transform: translateZ(-18px);
     }
 
     .cloud {
@@ -219,6 +235,7 @@
       border-radius: 20px;
       background: #eef0de;
       opacity: .8;
+      transform: translateZ(-10px);
     }
 
     .cloud::before,
@@ -244,6 +261,7 @@
       align-items: end;
       gap: clamp(1px, 1.8vw, 15px);
       padding: 0 clamp(2px, 3vw, 26px) 25px;
+      transform: translateZ(28px);
     }
 
     .plant {
@@ -273,6 +291,7 @@
       margin: -1px -40px 0;
       border-radius: 50% 50% 0 0 / 40% 40% 0 0;
       background: linear-gradient(180deg, #cbd9af 0%, #b4c797 100%);
+      transform: translateZ(5px);
     }
 
     .ground::before {
@@ -303,9 +322,23 @@
 
     .garden-note {
       margin: 7px 0 0;
-      color: #778273;
+      color: var(--muted);
       font-size: 11px;
       text-align: center;
+      transform: translateZ(16px);
+    }
+
+    .depth-hint {
+      display: table;
+      margin: 4px auto 0;
+      padding: 4px 9px;
+      border: 1px solid rgb(224 225 211 / 85%);
+      border-radius: 999px;
+      background: rgb(255 253 246 / 94%);
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+      transform: translateZ(12px);
     }
 
     .controls-card {
@@ -375,7 +408,7 @@
       border: 1px solid #e8e7dc;
       border-radius: 15px;
       background: #fffefa;
-      color: #899184;
+      color: var(--muted);
       cursor: pointer;
       transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
     }
@@ -402,7 +435,7 @@
     }
 
     .bit-power {
-      color: #9aa091;
+      color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 9px;
     }
@@ -432,7 +465,7 @@
 
     .footer {
       padding-top: 22px;
-      color: #899184;
+      color: var(--muted);
       font-size: 11px;
       text-align: center;
     }
@@ -468,6 +501,7 @@
       .ground { height: 52px; margin-right: -30px; margin-left: -30px; }
       .plant-id { bottom: 12px; width: 19px; height: 19px; font-size: 9px; }
       .controls-card { border-radius: 22px; }
+      .bits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .bit { min-height: 69px; border-radius: 12px; }
       .bit-value { font-size: 20px; }
       .bit-label { font-size: 9px; }
@@ -512,28 +546,31 @@
       </section>
 
       <section class="garden-card" aria-label="Live flower garden">
-        <div class="garden-head">
-          <div class="garden-label"><span class="live-dot" aria-hidden="true"></span>Your garden</div>
-          <div class="value-pill">Pattern <strong id="pattern-readout">01101011</strong></div>
+        <div class="garden-scene">
+          <div class="garden-head">
+            <div class="garden-label"><span class="live-dot" aria-hidden="true"></span>Your garden</div>
+            <div class="value-pill">Pattern <strong id="pattern-readout">01101011</strong></div>
+          </div>
+          <div class="sky">
+            <span class="cloud" aria-hidden="true"></span>
+            <div class="garden" id="garden" aria-label="Eight flowers, one for each bit"></div>
+            <div class="ground" aria-hidden="true"></div>
+          </div>
+          <p class="garden-note" id="garden-status">5 bits are growing — looking lovely.</p>
+          <p class="depth-hint">Move your pointer or drag the garden to explore its depth.</p>
         </div>
-        <div class="sky">
-          <span class="cloud" aria-hidden="true"></span>
-          <div class="garden" id="garden" aria-label="Eight flowers, one for each bit"></div>
-          <div class="ground" aria-hidden="true"></div>
-        </div>
-        <p class="garden-note" id="garden-status" aria-live="polite">5 bits are growing — looking lovely.</p>
       </section>
 
       <section class="controls-card" aria-labelledby="controls-title">
         <div class="controls-head">
           <div>
             <h2 id="controls-title">Tend your bits</h2>
-            <p>Each switch is one tiny seed of change.</p>
+            <p id="bit-instructions">Flip a switch to change the pattern; the flowers and decimal value update instantly.</p>
           </div>
           <button class="reset" id="reset" type="button">↺ &nbsp;Reset garden</button>
         </div>
 
-        <div class="bits" id="bits" role="group" aria-label="Toggle the eight bits in the pattern"></div>
+        <div class="bits" id="bits" role="group" aria-label="Toggle the eight bits in the pattern" aria-describedby="bit-instructions"></div>
 
         <div class="explain">
           <p>Each switch adds its place value to the pattern. A <strong>1</strong> opens a bloom; a <strong>0</strong> keeps it tucked in.</p>
@@ -543,7 +580,7 @@
     </main>
 
     <footer class="footer">Small bits. Big blooms. &nbsp;✿</footer>
-    <div class="sr-only" id="live-update" aria-live="polite"></div>
+    <div class="sr-only" id="live-update" role="status"></div>
   </div>
 
   <script>
@@ -558,6 +595,8 @@
       const decimalReadout = document.querySelector("#decimal-readout");
       const gardenStatus = document.querySelector("#garden-status");
       const liveUpdate = document.querySelector("#live-update");
+      const gardenCard = document.querySelector(".garden-card");
+      const gardenScene = gardenCard.querySelector(".garden-scene");
 
       const makeSvgElement = (name, attributes) => {
         const element = document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -677,6 +716,44 @@
         bits.splice(0, bits.length, ...startingBits);
         render();
       });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let resetTiltTimeout;
+
+        function setGardenTilt(event) {
+          const bounds = gardenCard.getBoundingClientRect();
+          const horizontalPosition = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const verticalPosition = (event.clientY - bounds.top) / bounds.height - 0.5;
+          const tiltLimit = event.pointerType === "touch" ? 2.5 : 4;
+
+          window.clearTimeout(resetTiltTimeout);
+          gardenScene.style.setProperty("--tilt-x", `${-verticalPosition * tiltLimit}deg`);
+          gardenScene.style.setProperty("--tilt-y", `${horizontalPosition * tiltLimit}deg`);
+          gardenCard.classList.add("is-tilting");
+        }
+
+        function resetGardenTilt() {
+          gardenCard.classList.remove("is-tilting");
+          gardenScene.style.setProperty("--tilt-x", "0deg");
+          gardenScene.style.setProperty("--tilt-y", "0deg");
+        }
+
+        function releaseGardenTilt(event) {
+          if (event.pointerType === "touch") {
+            resetTiltTimeout = window.setTimeout(resetGardenTilt, 350);
+          } else {
+            resetGardenTilt();
+          }
+        }
+
+        gardenCard.addEventListener("pointerdown", event => {
+          if (event.pointerType === "touch") setGardenTilt(event);
+        });
+        gardenCard.addEventListener("pointermove", setGardenTilt);
+        gardenCard.addEventListener("pointerleave", releaseGardenTilt);
+        gardenCard.addEventListener("pointerup", releaseGardenTilt);
+        gardenCard.addEventListener("pointercancel", resetGardenTilt);
+      }
 
       render();
     })();
