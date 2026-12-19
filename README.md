@@ -1,6 +1,6 @@
 # Bitwise Bloom
 
-Bitwise Bloom is a dependency-free garden for exploring binary values. Look through a cinematic garden window, flip eight bit dials, and watch the flowers respond.
+Bitwise Bloom is a dependency-free garden for exploring binary values. Look through a crisp, locally drawn SVG garden window, flip eight bit dials, and watch the flowers respond.
 
 ## Explore the garden
 
